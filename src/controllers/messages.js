@@ -8,6 +8,26 @@ async function createMessage(req, res) {
     }
 }
 
+async function getMessages(req, res) {
+    const {groupId} = req.params;
+    try{
+        const message = await Messages.findAll({
+            where: {
+                groupId: groupId
+            }
+        })
+         return res.send(Messages)
+    }catch(error){
+        return res.status(500).send({
+            error: error.message
+        })
+
+    }
+    
+    
+}
+
 module.exports = {
-    createMessage
+    createMessage,
+    getMessages
 }
