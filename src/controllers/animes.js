@@ -1,7 +1,25 @@
 const { Animes } = require('../models');
-const redis = require('../config/redis');
+// const redis = require('../config/redis');
 
 async function createAnime(req, res) {
+    /*
+            #swagger.tags = ['Animes']
+            #swagger.summary = 'create anime'
+            #swagger.description = 'Esse endpoint criara um anime'
+        */
+
+            /*  #swagger.requestBody = {
+                required: true,
+                content: {
+                    "application/json": {
+                        schema: {
+                            $ref: "#/components/schemas/someBody"
+                        }  
+                    }
+                }
+            } 
+        */
+
     const anime = req.body;
 
     if(req.user.role !== 'admin'){
@@ -19,18 +37,23 @@ async function createAnime(req, res) {
 }
 
 async function getAnimes(req, res) {
+    /*
+            #swagger.tags = ['Animes']
+            #swagger.summary = 'get anime'
+            #swagger.description = 'Esse endpoint exibira os animes'
+        */
     try {
         // Verifica se os dados estão no cache do Redis
-        const cachedAnimes = await redis.get('animes')
+        // const cachedAnimes = await redis.get('animes')
 
-        if (cachedAnimes){
-            return res.send(JSON.parse(cachedAnimes))
-        }
+        // if (cachedAnimes){
+        //     return res.send(JSON.parse(cachedAnimes))
+        // }
         
         const animes = await Animes.findAll();
 
         // Armazena os dados no cache do Redis
-        await redis.set('animes', JSON.stringify(animes), {EX: 60}) // Armazena no cache por 60 segundos
+        // await redis.set('animes', JSON.stringify(animes), {EX: 60}) // Armazena no cache por 60 segundos
 
         return res.send(animes)
     } catch (error) {
